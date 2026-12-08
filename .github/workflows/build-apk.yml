@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - codex-write-test
+      - build/export-analisi-csv
 
 jobs:
   build:
