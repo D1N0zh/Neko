@@ -8,6 +8,7 @@ on:
       - codex-write-test
       - fix-manual-entry-and-import-review
       - build/koin-csv-preview
+      - harden/koin-data-safety
 
 jobs:
   build:
