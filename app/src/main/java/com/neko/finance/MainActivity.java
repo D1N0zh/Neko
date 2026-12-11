@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
@@ -46,6 +47,7 @@ public class MainActivity extends Activity {
     private WebView webView;
     private OnBackInvokedCallback backCallback;
     private boolean backDispatchPending;
+    private volatile boolean keyboardVisible;
     private ValueCallback<Uri[]> filePathCallback;
     private byte[] pendingSaveContent;
     private String pendingAttachmentMovementId;
@@ -78,6 +80,7 @@ public class MainActivity extends Activity {
             int right;
             int bottom;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                notifyKeyboardVisibility(insets.isVisible(WindowInsets.Type.ime()));
                 android.graphics.Insets safeArea = insets.getInsets(
                         WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()
                 );
@@ -98,6 +101,15 @@ public class MainActivity extends Activity {
         });
         setContentView(content);
         content.requestApplyInsets();
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            content.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+                Rect visibleFrame = new Rect();
+                View decor = getWindow().getDecorView();
+                decor.getWindowVisibleDisplayFrame(visibleFrame);
+                int obscured = decor.getRootView().getHeight() - visibleFrame.bottom;
+                notifyKeyboardVisibility(obscured > 120 * getResources().getDisplayMetrics().density);
+            });
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             backCallback = this::dispatchAppBack;
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -178,9 +190,21 @@ public class MainActivity extends Activity {
         if (webView != null) webView.setBackgroundColor(background);
     }
 
+    private void notifyKeyboardVisibility(boolean visible) {
+        if (keyboardVisible == visible) return;
+        keyboardVisible = visible;
+        if (webView != null) {
+            webView.evaluateJavascript(
+                    "window.onNekoKeyboardVisibilityChanged&&window.onNekoKeyboardVisibilityChanged(" + visible + ")", null);
+        }
+    }
+
     private class AppInfoBridge {
         @JavascriptInterface
         public String getVersionName() { return BuildConfig.VERSION_NAME; }
+
+        @JavascriptInterface
+        public boolean isKeyboardVisible() { return keyboardVisible; }
 
         @JavascriptInterface
         public int getVersionCode() { return BuildConfig.VERSION_CODE; }

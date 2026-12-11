@@ -2542,6 +2542,9 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
   </div>
 </div>
 <script src="i18n.js"></script>
+<script src="koin-data.js"></script>
+<script src="koin-data-ui.js"></script>
+<script src="koin-movements.js"></script>
 <script src="koin-picker.js"></script>
 <script src="manual-entry.js"></script>
 <script src="analysis-export.js"></script>
@@ -2572,10 +2575,13 @@ window.addEventListener("error",function(ev){
  const s=document.getElementById("status");
  if(s&&ev.error){s.textContent=NekoI18n.t("app_error",{message:ev.error.message||String(ev.error)});s.className="status err"}
 });
+const koinStore=KoinData.createStore(localStorage);
+let initialData;
+try{initialData=koinStore.load()}catch(error){KoinDataUI.showError(true);throw error}
 const DEFAULT_CATS=["Da classificare","Shopping","Cibo","Telefono","Divertimento","Istruzione","Bellezza","Sport","Attività sociali","Trasporti","Abbigliamento","Auto","Alcol","Sigarette","Elettronica","Viaggi","Salute","Animali domestici","Abitazione","Mobili","Regali","Gioco d'azzardo","Spuntini","Bambini","Frutta e Verdura","Stipendio","Altre entrate","Rimborsi","Trasferimenti"];
-let customCats=JSON.parse(localStorage.getItem("micio_v7_customcats")||"[]");
-let renamedCats=JSON.parse(localStorage.getItem("micio_v7_renamedcats")||"{}");
-let deletedCats=JSON.parse(localStorage.getItem("micio_v7_deletedcats")||"[]");
+let customCats=initialData.customCats;
+let renamedCats=initialData.renamedCats;
+let deletedCats=initialData.deletedCats;
 function CATS(){
  // Keep referenced historical categories valid without changing transactions or backup data.
  const referenced=[...moves.flatMap(m=>[m.category,...(Array.isArray(m.splitParts)?m.splitParts.map(p=>p&&p.category):[])]),...Object.keys(budgets),...Object.values(rules)].filter(c=>typeof c==="string"&&c&&!deletedCats.includes(c));
@@ -2605,24 +2611,24 @@ function softColor(hex,alpha=.12){
 
 const MERCHANT_RULES=[["LIDL","Cibo"],["CONAD","Cibo"],["EUROSPIN","Cibo"],["SUPERMERCATO","Cibo"],["CARREFOUR","Cibo"],["MD SPA","Cibo"],["ARD DISCOUNT","Cibo"],["DECO","Cibo"],["FARMACIA","Salute"],["PARAFARMACIA","Salute"],["OSPEDALE","Salute"],["ILIAD","Telefono"],["VODAFONE","Telefono"],["WIND","Telefono"],["TIM ","Telefono"],["NETFLIX","Divertimento"],["SPOTIFY","Divertimento"],["SORGENIA","Abitazione"],["ENEL","Abitazione"],["ENI PLENITUDE","Abitazione"],["EDISON","Abitazione"],["PITTAROSSO","Abbigliamento"],["ZALANDO","Abbigliamento"],["SHEIN","Abbigliamento"],["AMAZON","Shopping"],["SCALAPAY","Shopping"],["PAYPAL","Shopping"],["APCOA","Auto"],["Q8","Auto"],["TAMOIL","Auto"],["ESSO","Auto"],["IP ","Auto"],["ENI STATION","Auto"],["CARBURANTE","Auto"],["BENZINA","Auto"],["BCC CREDITOCONSUMO","Auto"],["RISTORANTE","Cibo"],["PIZZERIA","Cibo"],["FOOD","Cibo"],["CAFFE","Spuntini"],["CAFE","Spuntini"],["PANIFICIO","Spuntini"],["BAR ","Spuntini"],["IKEA","Mobili"],["DECATHLON","Sport"],["SEPHORA","Bellezza"],["DOUGLAS","Bellezza"],["MEDIAWORLD","Elettronica"],["UNIEURO","Elettronica"],["TRENITALIA","Trasporti"],["ITALO","Trasporti"]];
 
-let moves=JSON.parse(localStorage.getItem("micio_v5_moves")||"[]"),rules=JSON.parse(localStorage.getItem("micio_v5_rules")||"{}"),pending=[],pendingImportSummary={ignored:0,ambiguous:0},selected=null,filter="Tutte",attachmentCounts={};
-let importedPdfFingerprints=JSON.parse(localStorage.getItem("micio_v11_imported_pdfs")||"[]"),pendingPdfFingerprint=null;
-let budgets=JSON.parse(localStorage.getItem("micio_v8_budgets")||"{}");
-let categoryStyles=JSON.parse(localStorage.getItem("micio_v9_catstyles")||"{}");
-let recurringPrefs=JSON.parse(localStorage.getItem("micio_v9_recurring")||"{}");
+let moves=initialData.moves,rules=initialData.rules,pending=[],pendingImportSummary={ignored:0,ambiguous:0},selected=null,filter="Tutte",attachmentCounts={};
+let importedPdfFingerprints=initialData.importedPdfFingerprints,pendingPdfFingerprint=null;
+let budgets=initialData.budgets;
+let categoryStyles=initialData.categoryStyles;
+let recurringPrefs=initialData.recurringPrefs;
 let managedRecurringOpen=false;
 let ignoredRecurringOpen=false;
 let concludedRecurringOpen=false;
 let searchText="",filterTypeValue="all",filterStatsValue="all";
 let filtersPanelOpen=false;
 let bulkMode=false,bulkSelected=new Set(),selectMode=false,moveLongPressTimer=null,statsLongPressTimer=null,statsSelectMode=false,statsSelected=new Set(),currentStatsCategory=null;
-let categoryOrder=JSON.parse(localStorage.getItem("micio_v91_catorder")||"[]");
-let homeOrder=JSON.parse(localStorage.getItem("micio_v92_homeorder")||'["summary","compare","budget","topcats","latest"]');
-let statsCategoryOrder=JSON.parse(localStorage.getItem("micio_v93_statsorder")||"[]");
+let categoryOrder=initialData.categoryOrder;
+let homeOrder=initialData.homeOrder;
+let statsCategoryOrder=initialData.statsCategoryOrder;
 let homeEditMode=false,statsEditMode=false,longPressTimer=null;
 let homeTouchDragKey=null,homeTouchDropKey=null,homeTouchGhost=null,homeTouchOffsetX=0,homeTouchOffsetY=0;
 let statsTouchDragCat=null,statsTouchDropCat=null,statsTouchStartX=0,statsTouchStartY=0,statsTouchTimer=null;
-let homePrefs=JSON.parse(localStorage.getItem("micio_v91_homeprefs")||'{"summary":true,"compare":true,"budget":true,"topcats":true,"latest":true}');
+let homePrefs=initialData.homePrefs;
 let selectedMonth=localStorage.getItem("micio_v8_month")||null;
 let lastCalendarMonth=localStorage.getItem("micio_v11_calendar_month")||null;
 let editingBudget=null;
@@ -2689,7 +2695,13 @@ function detectImportedDuplicates(candidates,existing){
  });
  return{accepted,ignored,ambiguous};
 }
-const save=()=>{localStorage.setItem("micio_v5_moves",JSON.stringify(moves));localStorage.setItem("micio_v5_rules",JSON.stringify(rules));localStorage.setItem("micio_v7_customcats",JSON.stringify(customCats));localStorage.setItem("micio_v7_renamedcats",JSON.stringify(renamedCats));localStorage.setItem("micio_v7_deletedcats",JSON.stringify(deletedCats));localStorage.setItem("micio_v8_budgets",JSON.stringify(budgets));localStorage.setItem("micio_v9_catstyles",JSON.stringify(categoryStyles));localStorage.setItem("micio_v9_recurring",JSON.stringify(recurringPrefs));localStorage.setItem("micio_v91_catorder",JSON.stringify(categoryOrder));localStorage.setItem("micio_v91_homeprefs",JSON.stringify(homePrefs));localStorage.setItem("micio_v92_homeorder",JSON.stringify(homeOrder));localStorage.setItem("micio_v93_statsorder",JSON.stringify(statsCategoryOrder));localStorage.setItem("micio_v11_imported_pdfs",JSON.stringify(importedPdfFingerprints.slice(-30)));if(selectedMonth)localStorage.setItem("micio_v8_month",selectedMonth)};
+function applyBackupData(data){({moves,rules,customCats,renamedCats,deletedCats,budgets,categoryStyles,recurringPrefs,categoryOrder,homePrefs,homeOrder,statsCategoryOrder,importedPdfFingerprints}=data)}
+const save=()=>{
+ try{koinStore.save(backupData(),selectedMonth)}catch(error){
+  try{applyBackupData(koinStore.load());selectedMonth=localStorage.getItem("micio_v8_month")||nowMonthKey();render();applyHomePrefs()}catch(recoveryError){KoinDataUI.showError(true);throw recoveryError}
+  KoinDataUI.showError();throw new Error(NekoI18n.t("storage_save_failed"),{cause:error});
+ }
+};
 
 
 function displayDate(value){
@@ -2713,19 +2725,14 @@ function ensureSelectedMonth(){
 function monthLabelText(k){const [y,m]=k.split("-").map(Number);return new Intl.DateTimeFormat(nekoLocale(),{month:"long",year:"numeric"}).format(new Date(y,m-1,1))}
 function shiftMonth(k,delta){let [y,m]=k.split("-").map(Number);m+=delta;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return `${y}-${String(m).padStart(2,"0")}`}
 function monthMoves(k){return moves.filter(m=>monthKeyFromDateStr(m.date)===k)}
-function validSplitParts(m){
- if(!m||m.amount>=0||!Array.isArray(m.splitParts)||m.splitParts.length<2)return null;
- const parts=m.splitParts.filter(p=>p&&CATS().includes(p.category)&&Number(p.amount)>0).map(p=>({category:p.category,amount:Math.round(Number(p.amount)*100)/100}));
- const total=parts.reduce((s,p)=>s+Math.round(p.amount*100),0),target=Math.round(Math.abs(m.amount)*100);
- return parts.length>=2&&total===target?parts:null;
-}
+function validSplitParts(m){return KoinMovements.validSplitParts(m,CATS())}
 function splitEntries(m){const parts=validSplitParts(m);return parts?parts.map((p,i)=>({...m,category:p.category,amount:-p.amount,_splitPart:true,_splitIndex:i})): [m]}
 function normalizeMovementSplit(m){if(!Array.isArray(m.splitParts))return;const grouped={};m.splitParts.forEach(p=>{if(p&&p.category&&Number(p.amount)>0)grouped[p.category]=(grouped[p.category]||0)+Number(p.amount)});m.splitParts=Object.entries(grouped).map(([category,amount])=>({category,amount:Math.round(amount*100)/100}));if(m.splitParts.length<2){if(m.splitParts[0])m.category=m.splitParts[0].category;delete m.splitParts}}
 function statMoves(k){return monthMoves(k).filter(m=>!m.excludeStats).flatMap(splitEntries)}
 function categoryViewMoves(k,cat){return monthMoves(k).flatMap(m=>splitEntries(m).filter(x=>x.category===cat))}
 function movementMatchesCategory(m,cat){return splitEntries(m).some(x=>x.category===cat)}
 function searchable(m){return `${sanitizeDescription(m.description)} ${m.note||""} ${m.amount} ${m.category} ${categoryLabel(m.category)} ${(validSplitParts(m)||[]).map(p=>p.category).join(" ")}`.toLowerCase()}
-function monthTotals(k){const original=monthMoves(k),included=statMoves(k),income=included.filter(x=>x.amount>0).reduce((s,x)=>s+x.amount,0),expense=included.filter(x=>x.amount<0).reduce((s,x)=>s+Math.abs(x.amount),0);return {moves:original,income,expense,saving:income-expense}}
+function monthTotals(k){return {moves:monthMoves(k),...KoinMovements.totals(statMoves(k))}}
 function expenseCategoriesForMonth(k){const totals={};statMoves(k).forEach(m=>{if(m.amount<0)totals[m.category]=(totals[m.category]||0)+Math.abs(m.amount)});return totals}
 function renderMonthComparison(){
  const root=document.getElementById("monthComparison");if(!root)return;const previousKey=shiftMonth(selectedMonth,-1),current=expenseCategoriesForMonth(selectedMonth),previous=expenseCategoriesForMonth(previousKey),currentTotal=Object.values(current).reduce((s,v)=>s+v,0),previousTotal=Object.values(previous).reduce((s,v)=>s+v,0),diff=currentTotal-previousTotal;
@@ -3485,6 +3492,7 @@ function go(s,direction=0,recordHistory=true){
  requestAnimationFrame(()=>{window.scrollTo(0,0);if(document.scrollingElement)document.scrollingElement.scrollTop=0});
 }
 window.nekoHandleAndroidBack=function(){
+ if(KoinDataUI.isRecoveryLocked())return "exit";
  if(KoinPicker.close())return "handled";
  const visibleModals=[...document.querySelectorAll(".modal")].filter(m=>getComputedStyle(m).display!=="none");
  if(visibleModals.length){const closing=visibleModals[visibleModals.length-1];closing.style.display="none";if(closing.id==="manualModal")NekoManual.close();if(closing.id==="editModal")document.body.classList.remove("edit-modal-open");return "handled"}
@@ -3757,7 +3765,21 @@ analysisElements.saveAnalysisCsv.onclick=()=>{
 window.addEventListener("neko-language-applied",()=>{if(!analysisElements.analysisExportPanel.hidden)refreshAnalysisExport()});
 function backupData(){return{version:11,exportedAt:new Date().toISOString(),moves,rules,customCats,renamedCats,deletedCats,budgets,categoryStyles,recurringPrefs,categoryOrder,homePrefs,homeOrder,statsCategoryOrder,importedPdfFingerprints}}
 exportBackup.onclick=()=>saveTextFile("koin-backup.json","application/json",JSON.stringify(backupData(),null,2),backupStatus);
-importBackup.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.moves))throw new Error(NekoI18n.t("invalid_backup"));moves=d.moves||[];rules=d.rules||{};customCats=d.customCats||[];renamedCats=d.renamedCats||{};deletedCats=d.deletedCats||[];budgets=d.budgets||{};categoryStyles=d.categoryStyles||{};recurringPrefs=d.recurringPrefs||{};categoryOrder=d.categoryOrder||[];homePrefs=d.homePrefs||homePrefs;homeOrder=d.homeOrder||homeOrder;statsCategoryOrder=d.statsCategoryOrder||[];importedPdfFingerprints=d.importedPdfFingerprints||[];save();render();NekoI18n.setText(backupStatus,"backup_restored");backupStatus.className="status ok"}catch(err){backupStatus.textContent=NekoI18n.t("general_error",{message:err.message});backupStatus.className="status err"}e.target.value=""};
+importBackup.onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const data=KoinData.validate(JSON.parse(await f.text()));
+  // Persist the entire validated backup before replacing the visible app state.
+  koinStore.save(data,selectedMonth);applyBackupData(data);
+  selected=null;pending=[];pendingPdfFingerprint=null;clearBulkSelection();selectMode=false;closeStatsCategoryDetail();setStatsEditMode(false);dismissUndo();
+  render();applyHomePrefs();refreshAttachmentCounts();
+  NekoI18n.setText(backupStatus,"backup_restored");backupStatus.className="status ok";
+ }catch(error){
+  const key=error.message==="storage_recovery_failed"?"storage_recovery_help":error.message==="storage_save_failed"||error.name==="QuotaExceededError"?"storage_save_failed":"invalid_backup";
+  NekoI18n.setText(backupStatus,key);backupStatus.className="status err";
+  if(key==="storage_recovery_help")KoinDataUI.showError(true);
+ }finally{e.target.value=""}
+};
 closeManageCat.onclick=()=>manageCatModal.style.display="none";newCategory.onclick=()=>openCategoryManager();
 saveManagedCat.onclick=()=>{const n=manageCatName.value.trim();if(!n){NekoI18n.setText(manageCatMsg,"enter_name");return}if(CATS().some(c=>c.toLowerCase()===n.toLowerCase()&&c!==editingCategory)){NekoI18n.setText(manageCatMsg,"duplicate_category_name");return}if(editingCategory){const old=editingCategory;renameCategory(old,n);if(categoryStyles[old]&&old!==n){categoryStyles[n]=categoryStyles[old];delete categoryStyles[old]}}else customCats.push(n);
 categoryStyles[n]={icon:pickedIcon||iconFor(n),color:pickedColor||colorFor(n)};save();render();renderCategoryManager();manageCatModal.style.display="none"};
@@ -3839,7 +3861,7 @@ document.getElementById("addManualAction").onclick=()=>{closeAddActions();openMa
 document.getElementById("addDocumentAction").onclick=()=>{closeAddActions();go("moves");pdfInput.click()};
 if(addMoveBtn)addMoveBtn.addEventListener("click",openManual);
 NekoManual.bind();
-clear.onclick=()=>openNekoConfirm(NekoI18n.t("delete_all_question"),NekoI18n.t("delete_all_help"),NekoI18n.t("delete_everything"),()=>{if(window.NekoApp&&typeof window.NekoApp.deleteAllAttachments==="function")window.NekoApp.deleteAllAttachments();moves=[];rules={};customCats=[];renamedCats={};deletedCats=[];budgets={};categoryStyles={};recurringPrefs={};categoryOrder=[];homePrefs={summary:true,compare:true,budget:true,topcats:true,latest:true};homeOrder=["summary","compare","budget","topcats","latest"];statsCategoryOrder=[];importedPdfFingerprints=[];attachmentCounts={};selectedMonth=nowMonthKey();save();render()});
+clear.onclick=()=>openNekoConfirm(NekoI18n.t("delete_all_question"),NekoI18n.t("delete_all_help"),NekoI18n.t("delete_everything"),()=>{moves=[];rules={};customCats=[];renamedCats={};deletedCats=[];budgets={};categoryStyles={};recurringPrefs={};categoryOrder=[];homePrefs={summary:true,compare:true,budget:true,topcats:true,latest:true};homeOrder=["summary","compare","budget","topcats","latest"];statsCategoryOrder=[];importedPdfFingerprints=[];attachmentCounts={};selectedMonth=nowMonthKey();save();if(window.NekoApp&&typeof window.NekoApp.deleteAllAttachments==="function")window.NekoApp.deleteAllAttachments();render()});
 document.querySelectorAll(".nav button[data-screen]").forEach(x=>x.onclick=()=>go(x.dataset.screen));
 const monthPickerBtn=document.getElementById("monthPickerBtn");
 const themeToggleBtn=document.getElementById("themeToggle");
@@ -4214,3 +4236,10 @@ html #settings #settingsMainPage .settingsList::after{display:none!important;con
 </script>
 
 <script>document.querySelector('label[for="importBackup"]').addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();if(!event.repeat)document.getElementById("importBackup").click()}});</script>
+
+<script id="koin-keyboard-navigation">
+(function(){
+ window.onNekoKeyboardVisibilityChanged=function(visible){document.body.classList.toggle("keyboard-visible",visible===true)};
+ try{if(window.NekoApp&&typeof NekoApp.isKeyboardVisible==="function")window.onNekoKeyboardVisibilityChanged(NekoApp.isKeyboardVisible())}catch(e){}
+})();
+</script>

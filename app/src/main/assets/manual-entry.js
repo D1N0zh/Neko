@@ -86,7 +86,7 @@ window.NekoManual=(()=>{
      const movement={id:uid(),date:itDate(date),valueDate:itDate(date),amount,description,category,why:"manual",source:"manual",note:"",excludeStats:false};
      if(hasSplit){movement.splitParts=parts.map(p=>({category:p.category,amount:cents(p.amount)/100}));movement.category=movement.splitParts[0].category}
      saving=true;moves.push(movement);
-     try{localStorage.setItem("micio_v5_moves",JSON.stringify(moves))}catch(error){moves=moves.filter(m=>m.id!==movement.id);saving=false;$("manualError").textContent=t("manual_save_error");return}
+     try{save()}catch(error){moves=moves.filter(m=>m.id!==movement.id);saving=false;$("manualError").textContent=t("manual_save_error");return}
      close();render();go("moves");
    };
  }

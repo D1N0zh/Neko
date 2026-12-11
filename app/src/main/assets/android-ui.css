@@ -529,3 +529,13 @@ html .koinPanel[hidden], html select[hidden], html input[type="date"][hidden] {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
+
+html body.keyboard-visible .bottom{display:none!important}
+html body.keyboard-visible>.app{padding-bottom:24px!important}
+html body.keyboard-visible #importSummaryToast,
+html body.keyboard-visible #undoToast{bottom:16px!important}
+
+#koinDataError{z-index:10000!important}
+#koinDataError .sheet{max-width:480px;overflow:auto;max-height:85dvh}
+#koinDataError p{line-height:1.5}
+#koinDataError button{margin:8px 8px 0 0}

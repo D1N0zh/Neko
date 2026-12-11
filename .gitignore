@@ -8,3 +8,5 @@ keystore.properties
 *.jks
 *.keystore
 NEKO_GITHUB_SECRETS_PRIVATE.txt
+node_modules/
+browser-results/

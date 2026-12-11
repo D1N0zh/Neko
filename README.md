@@ -16,20 +16,18 @@ Aprire la cartella in Android Studio e lasciare sincronizzare Gradle.
 Poi:
 - Build > Build APK(s)
 oppure
-- `./gradlew assembleDebug`
+- `gradle assembleDebug` (con Gradle 8.11.1 disponibile e firma locale configurata)
 
 APK previsto:
 `app/build/outputs/apk/debug/app-debug.apk`
 
-## Nota PDF
-La versione web attuale usa PDF.js da cdnjs. L'app Android ha il permesso INTERNET,
-quindi il parsing PDF funziona con connessione. Un passaggio successivo consigliato
-è includere PDF.js localmente per rendere l'import completamente offline.
+## PDF e file
+PDF.js e il relativo worker sono inclusi negli asset dell'app. L'importazione PDF
+non richiede una CDN. CSV e backup vengono salvati attraverso il selettore Android.
+Gli allegati restano sul dispositivo e non sono inclusi nel backup JSON.
 
-## Prossimi step nativi
-1. Test reale import PDF e persistenza.
-2. Export CSV/backup con Storage Access Framework nativo.
-3. Eventuale blocco biometrico/PIN.
+## Sviluppo e controlli
+Vedi [DEVELOPMENT.md](DEVELOPMENT.md) per moduli, test automatici e verifiche su dispositivo.
 
 
 ## GitHub Actions
