@@ -2361,6 +2361,30 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
 
       <div class="settingsActionRow">
         <div class="settingsActionText">
+          <div class="settingsActionTitle" data-i18n="analysis_export">Esporta per analisi</div>
+          <div class="settingsActionDesc" data-i18n="analysis_export_help">Solo i movimenti del periodo scelto, senza note o descrizioni.</div>
+        </div>
+        <button id="openAnalysisExport" class="secondary" type="button" aria-controls="analysisExportPanel" aria-expanded="false" data-i18n="export">Esporta</button>
+      </div>
+      <div id="analysisExportPanel" hidden>
+        <label class="f" for="analysisPeriod" data-i18n="analysis_period">Periodo</label>
+        <select id="analysisPeriod">
+          <option value="1" data-i18n="analysis_month_1">Ultimo mese</option>
+          <option value="2" data-i18n="analysis_month_2">Ultimi 2 mesi</option>
+          <option value="3" data-i18n="analysis_month_3">Ultimi 3 mesi</option>
+          <option value="custom" data-i18n="analysis_custom">Date personalizzate</option>
+        </select>
+        <div class="twocol">
+          <div style="min-width:0"><label class="f" for="analysisFrom" data-i18n="analysis_from">Dal</label><input id="analysisFrom" type="date"></div>
+          <div style="min-width:0"><label class="f" for="analysisTo" data-i18n="analysis_to">Al</label><input id="analysisTo" type="date"></div>
+        </div>
+        <div id="analysisHint" class="kicker" role="status" style="margin:10px 0"></div>
+        <button id="saveAnalysisCsv" type="button" class="primary" data-i18n="analysis_save">Salva CSV</button>
+        <div id="analysisExportStatus" class="status" role="status"></div>
+      </div>
+
+      <div class="settingsActionRow">
+        <div class="settingsActionText">
           <div class="settingsActionTitle" data-i18n="backup_data">Backup dati</div>
           <div class="settingsActionDesc" data-i18n="backup_data_desc">Salva movimenti, categorie, regole e budget. Gli allegati restano sul dispositivo.</div>
         </div>
@@ -2510,6 +2534,7 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
 <div id="manualTypeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="manualTypeTitle"><div class="sheet previewCategorySheet"><div class="previewCategoryHead"><b id="manualTypeTitle" data-i18n="type">Tipo</b><button id="closeManualType" type="button" class="secondary" data-i18n="close">Chiudi</button></div><div id="manualTypeOptions" class="manualTypeOptions"></div></div></div>
 <script src="i18n.js"></script>
 <script src="manual-entry.js"></script>
+<script src="analysis-export.js"></script>
 <script src="pdf.min.js"></script>
 <script>
 
@@ -3672,6 +3697,46 @@ exportCsv.onclick=()=>{
  const csv="\uFEFF"+[headers,...rows].map(r=>r.map(escCsv).join(";")).join("\r\n");
  saveTextFile("neko-movimenti.csv","text/csv",csv,document.getElementById("backupStatus"));
 };
+const analysisElements=Object.fromEntries(["openAnalysisExport","analysisExportPanel","analysisPeriod","analysisFrom","analysisTo","analysisHint","saveAnalysisCsv","analysisExportStatus"].map(id=>[id,document.getElementById(id)]));
+const analysisT=(key,vars)=>window.NekoI18n.t(key,vars);
+function refreshAnalysisExport() {
+ const {analysisFrom,analysisTo,analysisHint,saveAnalysisCsv}=analysisElements;
+ try{
+   const data=KoinAnalysisExport.makeCsv(moves,analysisFrom.value,analysisTo.value,validSplitParts);
+   analysisHint.textContent=data.count?analysisT("analysis_count",{count:data.count}):analysisT("analysis_empty");
+   saveAnalysisCsv.disabled=!data.count;
+   return data;
+ }catch(error){
+   if(!(error instanceof RangeError))throw error;
+   analysisHint.textContent=analysisT("analysis_bad_dates");
+   saveAnalysisCsv.disabled=true;
+ }
+}
+function selectAnalysisPeriod(){
+ const {analysisPeriod,analysisFrom,analysisTo}=analysisElements;
+ const isCustom=analysisPeriod.value==="custom";
+ analysisFrom.readOnly=analysisTo.readOnly=!isCustom;
+ if(!isCustom){
+   const {from,to}=KoinAnalysisExport.lastMonths(Number(analysisPeriod.value));
+   analysisFrom.value=from;analysisTo.value=to;
+ }
+ refreshAnalysisExport();
+}
+analysisElements.openAnalysisExport.onclick=()=>{
+ const {analysisExportPanel,openAnalysisExport,analysisExportStatus}=analysisElements;
+ analysisExportPanel.hidden=!analysisExportPanel.hidden;
+ openAnalysisExport.setAttribute("aria-expanded",String(!analysisExportPanel.hidden));
+ if(!analysisExportPanel.hidden){analysisExportStatus.textContent="";selectAnalysisPeriod();}
+};
+analysisElements.analysisPeriod.onchange=selectAnalysisPeriod;
+analysisElements.analysisFrom.oninput=analysisElements.analysisTo.oninput=refreshAnalysisExport;
+analysisElements.saveAnalysisCsv.onclick=()=>{
+ const data=refreshAnalysisExport();
+ if(!data?.count)return;
+ const {analysisFrom,analysisTo,analysisExportStatus}=analysisElements;
+ saveTextFile(`koin-analisi_${analysisFrom.value}_${analysisTo.value}.csv`,"text/csv",data.csv,analysisExportStatus);
+};
+window.addEventListener("neko-language-applied",()=>{if(!analysisElements.analysisExportPanel.hidden)refreshAnalysisExport()});
 function backupData(){return{version:11,exportedAt:new Date().toISOString(),moves,rules,customCats,renamedCats,deletedCats,budgets,categoryStyles,recurringPrefs,categoryOrder,homePrefs,homeOrder,statsCategoryOrder,importedPdfFingerprints}}
 exportBackup.onclick=()=>saveTextFile("neko-backup.json","application/json",JSON.stringify(backupData(),null,2),backupStatus);
 importBackup.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.moves))throw new Error(NekoI18n.t("invalid_backup"));moves=d.moves||[];rules=d.rules||{};customCats=d.customCats||[];renamedCats=d.renamedCats||{};deletedCats=d.deletedCats||[];budgets=d.budgets||{};categoryStyles=d.categoryStyles||{};recurringPrefs=d.recurringPrefs||{};categoryOrder=d.categoryOrder||[];homePrefs=d.homePrefs||homePrefs;homeOrder=d.homeOrder||homeOrder;statsCategoryOrder=d.statsCategoryOrder||[];importedPdfFingerprints=d.importedPdfFingerprints||[];save();render();NekoI18n.setText(backupStatus,"backup_restored");backupStatus.className="status ok"}catch(err){backupStatus.textContent=NekoI18n.t("general_error",{message:err.message});backupStatus.className="status err"}e.target.value=""};

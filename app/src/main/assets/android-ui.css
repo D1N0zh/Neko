@@ -443,6 +443,7 @@ html #settings #settingsDataPage label[for="importBackup"]:focus-visible{outline
 html #settings #settingsDataPage .settingsActionRow{display:grid!important;grid-template-columns:minmax(0,1fr) 96px!important;align-items:center!important;gap:12px!important}
 html #settings #settingsDataPage .settingsActionText{min-width:0!important}
 html #settings #settingsDataPage #exportCsv,
+html #settings #settingsDataPage #openAnalysisExport,
 html #settings #settingsDataPage #exportBackup,
 html #settings #settingsDataPage label[for="importBackup"],
 html #settings #settingsDataPage #clear{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:96px!important;height:40px!important;min-height:40px!important;padding:7px 10px!important;margin:0!important;border-radius:12px!important;box-sizing:border-box!important;text-align:center!important;font-size:11px!important;line-height:1.2!important}

@@ -7,6 +7,7 @@ on:
       - main
       - codex-write-test
       - fix-manual-entry-and-import-review
+      - build/koin-csv-preview
 
 jobs:
   build:
@@ -15,6 +16,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Test date-range CSV export
+        run: node --test tests/analysis-export.test.cjs
 
       - name: Java 17
         uses: actions/setup-java@v4
