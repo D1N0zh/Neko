@@ -447,3 +447,85 @@ html #settings #settingsDataPage #openAnalysisExport,
 html #settings #settingsDataPage #exportBackup,
 html #settings #settingsDataPage label[for="importBackup"],
 html #settings #settingsDataPage #clear{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:96px!important;height:40px!important;min-height:40px!important;padding:7px 10px!important;margin:0!important;border-radius:12px!important;box-sizing:border-box!important;text-align:center!important;font-size:11px!important;line-height:1.2!important}
+
+/* Koin fields, export panel and shared picker sheet. */
+html .koinPanel[hidden], html select[hidden], html input[type="date"][hidden] {
+  display: none !important;
+}
+.koinPanel {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--card);
+  color: var(--text);
+}
+.koinPanel > label:first-child { margin-top: 0; }
+.koinPanel .twocol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.koinPickerField {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--text);
+  text-align: left;
+  font-size: 13px;
+}
+.koinPickerField span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.koinPickerField span:last-child { color: var(--accent); font-size: 18px; }
+.koinPickerField:disabled { background: var(--card); color: var(--muted); cursor: default; }
+.koinPickerField:disabled span:last-child { visibility: hidden; }
+#koinPicker { z-index: 2300; }
+#koinPicker .sheet { overscroll-behavior: contain; }
+#koinPicker .movementFilterOptions { max-height: 58vh; overflow-y: auto; overscroll-behavior: contain; }
+.koinPickerOption {
+  display: grid;
+  min-height: 48px;
+  padding: 8px 10px;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.koinPickerOption span:first-child { color: var(--accent); text-align: center; }
+.koinCalendarHeading {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 8px;
+  text-align: center;
+}
+.koinCalendarHeading button { padding: 0; font-size: 20px; }
+.koinCalendarHeading .koinCalendarTitle { padding: 4px; background: var(--soft); color: var(--text); font-size: 13px; }
+.koinCalendarMonths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.koinCalendarGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.koinCalendarGrid small { color: var(--muted); font-size: 10px; text-align: center; }
+.koinCalendarDay {
+  min-height: 42px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 12px;
+}
+.koinPickerOption.active, .koinCalendarDay[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+:is(.koinPickerOption, .koinCalendarDay, .koinCalendarHeading button):disabled { opacity: .5; }
+:is(.koinPickerField, .koinPickerOption, .koinCalendarDay):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

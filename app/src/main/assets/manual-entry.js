@@ -50,6 +50,7 @@ window.NekoManual=(()=>{
  function open(){
    $("manualForm").reset();parts=[];split=false;categoryChosen=false;saving=false;
    const date=new Date();$("mdate").value=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+   KoinPicker.sync($("mdate"));
    $("mcat").value="Da classificare";$("mtype").value="expense";$("manualError").textContent="";$("manualSplitRows").innerHTML="";
    updateView();NekoI18n.apply();$("manualModal").style.display="flex";document.body.classList.add("manual-modal-open");
  }

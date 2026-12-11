@@ -1,14 +1,14 @@
-# Neko Android 1.1.1
+# Koin Finance Manager per Android
 
-Prima conversione Android della versione web Neko V10.8.28.
+App Android per gestire movimenti, budget e ricorrenze.
 
 ## Cosa contiene
-- UI completa Neko V10.8.28 in `app/src/main/assets/`
+- Interfaccia Koin in `app/src/main/assets/`
 - WebView Android con JavaScript e localStorage/DOM storage
 - selettore file Android per l'importazione PDF
-- icona Neko per tutte le densità Android
+- icona Koin per tutte le densità Android
 - package: `com.neko.finance`
-- minSdk 26, targetSdk 35
+- minSdk 26, targetSdk 36
 - Home Edit con pressione prolungata, riordino drag-and-drop e ordine salvato in locale
 
 ## Build
@@ -33,4 +33,4 @@ quindi il parsing PDF funziona con connessione. Un passaggio successivo consigli
 
 
 ## GitHub Actions
-È incluso `.github/workflows/build-apk.yml`. Vedi `GITHUB_BUILD_GUIDE.md` per compilare automaticamente `Neko.apk` su GitHub.
+Il workflow `Build Koin APK and AAB` genera `Koin.apk` su GitHub. Vedi la [guida alla build](GITHUB_BUILD_GUIDE.md).

@@ -2366,7 +2366,7 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
         </div>
         <button id="openAnalysisExport" class="secondary" type="button" aria-controls="analysisExportPanel" aria-expanded="false" data-i18n="export">Esporta</button>
       </div>
-      <div id="analysisExportPanel" hidden>
+      <div id="analysisExportPanel" class="koinPanel" hidden>
         <label class="f" for="analysisPeriod" data-i18n="analysis_period">Periodo</label>
         <select id="analysisPeriod">
           <option value="1" data-i18n="analysis_month_1">Ultimo mese</option>
@@ -2421,7 +2421,7 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
 <div id="importSummaryToast" class="importSummaryToast" role="status" aria-live="polite"></div>
 
 <div id="appInfoModal" class="modal"><div class="sheet">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><b data-i18n="app_info_title">Info Neko</b><div class="kicker" data-i18n="app_info_help">Dettagli della versione installata</div></div><button id="closeAppInfo" class="secondary" type="button" data-i18n="close">Chiudi</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><b data-i18n="app_info_title">Info Koin</b><div class="kicker" data-i18n="app_info_help">Dettagli della versione installata</div></div><button id="closeAppInfo" class="secondary" type="button" data-i18n="close">Chiudi</button></div>
 <div class="card" style="margin-top:14px">
   <div class="settingsActionRow"><div class="settingsActionText"><div class="settingsActionTitle" data-i18n="version_label">Versione</div><div id="appVersionText" class="settingsActionDesc">1.0.0-beta</div></div></div>
   <div class="settingsActionRow"><div class="settingsActionText"><div class="settingsActionTitle" data-i18n="build_number">Numero build</div><div id="appBuildCodeText" class="settingsActionDesc">6</div></div></div>
@@ -2438,7 +2438,7 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
 <div id="bulkModal" class="modal"><div class="sheet">
 <div style="display:flex;justify-content:space-between;align-items:center"><b data-i18n="assign_category">Assegna categoria</b><button id="bulkModalClose" class="secondary" type="button" data-i18n="close">Chiudi</button></div>
 <div class="kicker" style="margin-top:6px" data-i18n="bulk_help">La categoria verrà applicata a tutti i movimenti selezionati.</div>
-<label class="f" data-i18n="category">Categoria</label><select id="bulkCategorySelect"></select>
+<label class="f" for="bulkCategorySelect" data-i18n="category">Categoria</label><select id="bulkCategorySelect"></select>
 <div style="margin-top:12px"><button id="bulkConfirm" class="primary" type="button" data-i18n="apply">Applica</button></div>
 </div></div>
 <div id="monthPickerModal" class="modal"><div class="sheet monthPickerSheet">
@@ -2456,7 +2456,7 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
 </div></div>
 <div id="editModal" class="modal"><div class="sheet">
 <div style="display:flex;justify-content:space-between;align-items:center"><b data-i18n="transaction_detail">Dettaglio movimento</b><button id="closeEdit" class="secondary" data-i18n="close">Chiudi</button></div>
-<p id="editDesc" style="font-weight:800"></p><div id="editMeta" class="kicker"></div><label class="f" data-i18n="transaction_name">Nome movimento</label><input id="moveName" type="text" placeholder="Nome personalizzato" data-i18n-placeholder="custom_name_hint"><label class="f" data-i18n="category">Categoria</label><select id="categorySelect"></select>
+<p id="editDesc" style="font-weight:800"></p><div id="editMeta" class="kicker"></div><label class="f" data-i18n="transaction_name">Nome movimento</label><input id="moveName" type="text" placeholder="Nome personalizzato" data-i18n-placeholder="custom_name_hint"><label class="f" for="categorySelect" data-i18n="category">Categoria</label><select id="categorySelect"></select>
 <label class="f" data-i18n="note">Nota</label><textarea id="moveNote" placeholder="Es. regalo, vacanza, spesa condivisa…" data-i18n-placeholder="note_hint"></textarea>
 <div class="toggleLine"><div><b data-i18n="exclude_stats">Escludi dalle statistiche</b><div class="kicker editMoveActionsReal" data-i18n="exclude_help">Il movimento resta visibile ma non pesa su grafici e totali di spesa.</div></div><input id="excludeStats" type="checkbox"></div>
 <div id="splitSummary" class="splitSummary"></div>
@@ -2532,7 +2532,17 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
 
 <div id="addActionModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="addActionTitle"><div class="sheet addActionSheet"><div class="previewCategoryHead"><b id="addActionTitle" data-i18n="add_action_title">Aggiungi</b><button id="closeAddAction" type="button" class="secondary" data-i18n="close">Chiudi</button></div><div class="addActionOptions"><button id="addManualAction" type="button" class="addActionOption"><span class="addActionIcon" aria-hidden="true">＋</span><span><b data-i18n="manual_save">Aggiungi movimento</b><small data-i18n="manual_action_help">Inserisci una spesa o un’entrata.</small></span><span aria-hidden="true">›</span></button><button id="addDocumentAction" type="button" class="addActionOption"><span class="addActionIcon" aria-hidden="true">▤</span><span><b data-i18n="load_document">Carica documento</b><small data-i18n="document_action_help">Importa i movimenti da un PDF.</small></span><span aria-hidden="true">›</span></button></div></div></div>
 <div id="manualTypeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="manualTypeTitle"><div class="sheet previewCategorySheet"><div class="previewCategoryHead"><b id="manualTypeTitle" data-i18n="type">Tipo</b><button id="closeManualType" type="button" class="secondary" data-i18n="close">Chiudi</button></div><div id="manualTypeOptions" class="manualTypeOptions"></div></div></div>
+<div id="koinPicker" class="modal" role="dialog" aria-modal="true" aria-labelledby="koinPickerTitle">
+  <div class="sheet previewCategorySheet">
+    <div class="previewCategoryHead">
+      <b id="koinPickerTitle"></b>
+      <button id="closeKoinPicker" type="button" class="secondary" data-i18n="close">Chiudi</button>
+    </div>
+    <div id="koinPickerBody"></div>
+  </div>
+</div>
 <script src="i18n.js"></script>
+<script src="koin-picker.js"></script>
 <script src="manual-entry.js"></script>
 <script src="analysis-export.js"></script>
 <script src="pdf.min.js"></script>
@@ -3041,6 +3051,7 @@ function openBulkAssign(){
  if(!bulkSelected.size)return;
  const sel=document.getElementById("bulkCategorySelect"),modal=document.getElementById("bulkModal");
  if(sel)sel.innerHTML=CATS().filter(c=>c!=="Da classificare").map(c=>`<option value="${esc(c)}">${esc(categoryLabel(c))}</option>`).join("");
+ KoinPicker.sync(sel);
  if(modal)modal.style.display="flex";
 }
 
@@ -3048,6 +3059,7 @@ function openStatsBulkAssign(){
  if(!statsSelected.size)return;
  const sel=document.getElementById("bulkCategorySelect"),modal=document.getElementById("bulkModal");
  if(sel)sel.innerHTML=CATS().map(c=>`<option value="${esc(c)}">${esc(categoryLabel(c))}</option>`).join("");
+ KoinPicker.sync(sel);
  if(modal)modal.style.display="flex";
  modal.dataset.source="stats";
 }
@@ -3431,6 +3443,7 @@ function renderSplitRows(){
  const root=document.getElementById("splitRows");if(!root)return;
  root.innerHTML=editingSplitParts.map((p,i)=>`<div class="splitRow" data-i="${i}"><select aria-label="${NekoI18n.t("split_category_aria",{number:i+1})}">${CATS().map(c=>`<option value="${esc(c)}" ${c===p.category?"selected":""}>${esc(categoryLabel(c))}</option>`).join("")}</select><input type="number" min="0.01" step="0.01" inputmode="decimal" value="${p.amount||""}" placeholder="0,00" data-i18n-placeholder="amount_placeholder" aria-label="${NekoI18n.t("split_amount_aria",{number:i+1})}"><button type="button" class="danger splitRemove" aria-label="${NekoI18n.t("manual_remove_part")}">×</button></div>`).join("");
  root.querySelectorAll(".splitRow").forEach(rowEl=>{const i=Number(rowEl.dataset.i),sel=rowEl.querySelector("select"),input=rowEl.querySelector("input"),remove=rowEl.querySelector("button");sel.onchange=()=>{editingSplitParts[i].category=sel.value;updateSplitBalance()};input.oninput=()=>{editingSplitParts[i].amount=Number(String(input.value).replace(",","."))||0;updateSplitBalance()};remove.onclick=()=>{if(editingSplitParts.length<=2)return;editingSplitParts.splice(i,1);renderSplitRows()}});
+ KoinPicker.bindAll(root);
  updateSplitBalance();
 }
 function openSplitEditor(){
@@ -3450,6 +3463,7 @@ function edit(mid){
  if(metaEl)metaEl.textContent=`${displayDate(m.date)} · ${euro(m.amount)}\n${sanitizeDescription(m.description)}`;
  if(nameEl)nameEl.value=m.customName||shortDesc(m);
  if(catEl){catEl.innerHTML=CATS().map(c=>`<option value="${esc(c)}" ${c===m.category?"selected":""}>${esc(categoryLabel(c))}</option>`).join("");catEl.disabled=!!validSplitParts(m)}
+ KoinPicker.sync(catEl);
  if(noteEl)noteEl.value=m.note||"";
  if(excludeEl)excludeEl.checked=!!m.excludeStats;
   updateSplitSummary(m);
@@ -3471,6 +3485,7 @@ function go(s,direction=0,recordHistory=true){
  requestAnimationFrame(()=>{window.scrollTo(0,0);if(document.scrollingElement)document.scrollingElement.scrollTop=0});
 }
 window.nekoHandleAndroidBack=function(){
+ if(KoinPicker.close())return "handled";
  const visibleModals=[...document.querySelectorAll(".modal")].filter(m=>getComputedStyle(m).display!=="none");
  if(visibleModals.length){const closing=visibleModals[visibleModals.length-1];closing.style.display="none";if(closing.id==="manualModal")NekoManual.close();if(closing.id==="editModal")document.body.classList.remove("edit-modal-open");return "handled"}
  if(homeEditMode){exitHomeEdit();return "handled"}
@@ -3695,7 +3710,7 @@ exportCsv.onclick=()=>{
  const rows=moves.slice().sort((a,b)=>parseItDate(a.date)-parseItDate(b.date)).map(m=>{const parts=validSplitParts(m),category=parts?parts.map(p=>`${categoryLabel(p.category)}: ${euro(p.amount)}`).join(" | "):categoryLabel(m.category);return[displayDate(m.date),displayDate(m.valueDate||m.date),m.amount<0?NekoI18n.t("expense_singular"):NekoI18n.t("income_singular"),m.amount,category,sanitizeDescription(m.description),m.note||"",m.excludeStats?NekoI18n.t("yes"):NekoI18n.t("no")]});
  const escCsv=v=>`"${String(v??"").replace(/"/g,'""')}"`;
  const csv="\uFEFF"+[headers,...rows].map(r=>r.map(escCsv).join(";")).join("\r\n");
- saveTextFile("neko-movimenti.csv","text/csv",csv,document.getElementById("backupStatus"));
+ saveTextFile("koin-movimenti.csv","text/csv",csv,document.getElementById("backupStatus"));
 };
 const analysisElements=Object.fromEntries(["openAnalysisExport","analysisExportPanel","analysisPeriod","analysisFrom","analysisTo","analysisHint","saveAnalysisCsv","analysisExportStatus"].map(id=>[id,document.getElementById(id)]));
 const analysisT=(key,vars)=>window.NekoI18n.t(key,vars);
@@ -3720,6 +3735,9 @@ function selectAnalysisPeriod(){
    const {from,to}=KoinAnalysisExport.lastMonths(Number(analysisPeriod.value));
    analysisFrom.value=from;analysisTo.value=to;
  }
+ KoinPicker.sync(analysisFrom);
+ KoinPicker.sync(analysisTo);
+ analysisElements.analysisExportStatus.textContent="";
  refreshAnalysisExport();
 }
 analysisElements.openAnalysisExport.onclick=()=>{
@@ -3738,7 +3756,7 @@ analysisElements.saveAnalysisCsv.onclick=()=>{
 };
 window.addEventListener("neko-language-applied",()=>{if(!analysisElements.analysisExportPanel.hidden)refreshAnalysisExport()});
 function backupData(){return{version:11,exportedAt:new Date().toISOString(),moves,rules,customCats,renamedCats,deletedCats,budgets,categoryStyles,recurringPrefs,categoryOrder,homePrefs,homeOrder,statsCategoryOrder,importedPdfFingerprints}}
-exportBackup.onclick=()=>saveTextFile("neko-backup.json","application/json",JSON.stringify(backupData(),null,2),backupStatus);
+exportBackup.onclick=()=>saveTextFile("koin-backup.json","application/json",JSON.stringify(backupData(),null,2),backupStatus);
 importBackup.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.moves))throw new Error(NekoI18n.t("invalid_backup"));moves=d.moves||[];rules=d.rules||{};customCats=d.customCats||[];renamedCats=d.renamedCats||{};deletedCats=d.deletedCats||[];budgets=d.budgets||{};categoryStyles=d.categoryStyles||{};recurringPrefs=d.recurringPrefs||{};categoryOrder=d.categoryOrder||[];homePrefs=d.homePrefs||homePrefs;homeOrder=d.homeOrder||homeOrder;statsCategoryOrder=d.statsCategoryOrder||[];importedPdfFingerprints=d.importedPdfFingerprints||[];save();render();NekoI18n.setText(backupStatus,"backup_restored");backupStatus.className="status ok"}catch(err){backupStatus.textContent=NekoI18n.t("general_error",{message:err.message});backupStatus.className="status err"}e.target.value=""};
 closeManageCat.onclick=()=>manageCatModal.style.display="none";newCategory.onclick=()=>openCategoryManager();
 saveManagedCat.onclick=()=>{const n=manageCatName.value.trim();if(!n){NekoI18n.setText(manageCatMsg,"enter_name");return}if(CATS().some(c=>c.toLowerCase()===n.toLowerCase()&&c!==editingCategory)){NekoI18n.setText(manageCatMsg,"duplicate_category_name");return}if(editingCategory){const old=editingCategory;renameCategory(old,n);if(categoryStyles[old]&&old!==n){categoryStyles[n]=categoryStyles[old];delete categoryStyles[old]}}else customCats.push(n);

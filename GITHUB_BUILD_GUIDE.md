@@ -1,4 +1,4 @@
-# Compilare Neko APK con GitHub
+# Compilare Koin su GitHub
 
 Non serve Android Studio.
 
@@ -7,12 +7,12 @@ Vai su github.com e crea/accedi al tuo account.
 
 ## 2. Crea un repository
 - Premi **New repository**
-- Nome consigliato: `Neko`
+- Nome consigliato: `Koin`
 - Può essere **Private**
 - Premi **Create repository**
 
 ## 3. Carica il progetto
-Estrai lo ZIP `Neko_Android_GitHub.zip`.
+Estrai lo ZIP del sorgente di Koin.
 
 Nel repository GitHub:
 - scegli **Add file → Upload files**
@@ -32,25 +32,25 @@ Nel repository GitHub:
   - `NEKO_KEY_ALIAS`
   - `NEKO_KEY_PASSWORD`
 - Apri la scheda **Actions**
-- scegli **Build Neko APK**
+- scegli **Build Koin APK and AAB**
 - premi **Run workflow**
 - conferma con **Run workflow**
 
 Attendi che il job diventi verde.
 
-## 5. Scarica Neko.apk
+## 5. Scarica Koin.apk
 Apri il job completato.
-In fondo alla pagina trovi **Artifacts → Neko-APK**.
+In fondo alla pagina trovi **Artifacts → Koin-APK**.
 
 Scarica l'archivio dell'artefatto: dentro troverai:
 
-`Neko.apk`
+`Koin.apk`
 
 ## 6. Installa sul telefono
-- trasferisci `Neko.apk` sul telefono
+- trasferisci `Koin.apk` sul telefono
 - aprilo
 - Android potrebbe chiederti di consentire l'installazione da quella fonte
-- abilita il permesso e installa Neko
+- abilita il permesso e installa Koin
 
 ## Privacy
 Il repository può essere impostato su **Private**.

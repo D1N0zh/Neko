@@ -55,14 +55,14 @@ jobs:
       - name: Build and check signed packages
         run: gradle assembleRelease bundleRelease lintRelease
 
-      - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk Neko.apk
+      - name: Name APK for download
+        run: cp app/build/outputs/apk/release/app-release.apk Koin.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Neko-APK
-          path: Neko.apk
+          name: Koin-APK
+          path: Koin.apk
           if-no-files-found: error
 
       - name: Upload AAB for Google Play
