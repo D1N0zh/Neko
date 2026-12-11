@@ -35,5 +35,5 @@
     const header=["Data","Importo EUR","Categoria","Tipo","Escluso statistiche","Ripartizione categorie"];
     return {count:rows.length,csv:"\uFEFF"+[header,...rows].map(row=>row.map(csvCell).join(";")).join("\r\n")+"\r\n"};
   }
-  root.KoinAnalysisExport={lastMonths,makeCsv};
+  root.KoinAnalysisExport={lastMonths,makeCsv,dateKey};
 })(globalThis);

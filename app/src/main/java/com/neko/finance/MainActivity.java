@@ -222,6 +222,17 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void openAiStudio() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/")));
+                } catch (Exception ignored) {
+                    webView.evaluateJavascript("window.onKoinAiStudioOpenFailed&&window.onKoinAiStudioOpenFailed()", null);
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void saveTextFile(String fileName, String mimeType, String content) {
             pendingSaveContent = content.getBytes(StandardCharsets.UTF_8);
             runOnUiThread(() -> {

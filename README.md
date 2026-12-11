@@ -29,6 +29,10 @@ Gli allegati restano sul dispositivo e non sono inclusi nel backup JSON.
 ## Sviluppo e controlli
 Vedi [DEVELOPMENT.md](DEVELOPMENT.md) per moduli, test automatici e verifiche su dispositivo.
 
+## Prototipo AI
+Nelle Statistiche è disponibile un laboratorio con due casi fittizi, calcoli locali
+e passaggio manuale a Google AI Studio. Vedi [AI_PROTOTYPE.md](AI_PROTOTYPE.md).
+
 
 ## GitHub Actions
 Il workflow `Build Koin APK and AAB` genera `Koin.apk` su GitHub. Vedi la [guida alla build](GITHUB_BUILD_GUIDE.md).

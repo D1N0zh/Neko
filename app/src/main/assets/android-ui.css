@@ -539,3 +539,34 @@ html body.keyboard-visible #undoToast{bottom:16px!important}
 #koinDataError .sheet{max-width:480px;overflow:auto;max-height:85dvh}
 #koinDataError p{line-height:1.5}
 #koinDataError button{margin:8px 8px 0 0}
+
+/* AI trial: synthetic cases and local totals, with a manual AI Studio round trip. */
+.aiLabCard{margin-top:14px}
+.aiLabLaunch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.aiLabLaunch button{flex:none}
+html #aiLabPanel[hidden],html #aiLabResponse[hidden],html #aiLabIssuesBox[hidden]{display:none!important}
+#aiLabPanel{margin-top:14px;min-width:0}
+#aiLabPanel h4{font-size:14px;margin:18px 0 8px}
+#aiLabPanel p{line-height:1.55}
+.aiLabIntro{font-size:13px;color:var(--text)}
+.aiLabCases{padding:0;border:0;min-width:0;margin:16px 0}
+.aiLabCases legend{font-size:13px;font-weight:700;margin-bottom:8px}
+.aiLabActions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.aiLabActions button{flex:1 1 130px;min-height:44px;white-space:normal}
+.aiLabCases button[aria-pressed="true"]{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--text)!important}
+.aiLabTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;max-width:100%;-webkit-overflow-scrolling:touch}
+.aiLabTable{width:100%;min-width:540px;border-collapse:collapse;font-size:12px}
+.aiLabTable caption{text-align:left;padding:10px;font-size:12px;color:var(--muted)}
+.aiLabTable th,.aiLabTable td{padding:10px 8px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+.aiLabTable th:first-child{text-align:left}
+.aiLabTable small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+.aiLabIssuesBox,.aiLabResponse{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0;overflow-wrap:anywhere}
+#aiLabPanel .aiLabIssuesBox h4,#aiLabPanel .aiLabResponse h4{margin-top:0}
+.aiLabIssuesBox ul,.aiLabResponse ul{padding-left:20px;margin-bottom:0;font-size:13px;line-height:1.55}
+.aiLabResponse li+li{margin-top:6px}
+#aiLabPanel .aiLabResponse p{font-size:13px;white-space:pre-wrap}
+#aiLabPanel .aiLabResponse h4:not(:first-child){margin-top:14px}
+#aiLabPanel textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:110px;font-size:13px;line-height:1.5}
+#aiLabPrompt{font-family:monospace;font-size:12px}
+#aiLabPromptDetails summary{font-size:13px;cursor:pointer;padding:10px 0}
+#aiLabPanel .status{font-size:12px}

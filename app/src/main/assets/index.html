@@ -2106,6 +2106,29 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
     </div>
   </div>
 
+
+  <div class="statsSection aiLabCard" id="aiLabCard">
+    <div class="aiLabLaunch"><div><div class="statsSectionTitle" data-i18n="ai_title">Analisi AI · Prova</div><div class="statsSectionSub" data-i18n="ai_teaser">Due esempi fittizi, con i calcoli di Koin.</div></div><button id="openAiLab" class="secondary" type="button" aria-controls="aiLabPanel" aria-expanded="false" data-i18n="ai_try">Prova</button></div>
+    <div id="aiLabPanel" hidden>
+      <p class="aiLabIntro" data-i18n="ai_intro">Prova gratuita con dati fittizi. Koin prepara i numeri; copia la richiesta in AI Studio e riporta qui la risposta. Il passaggio è manuale.</p>
+      <fieldset class="aiLabCases"><legend data-i18n="ai_choose_case">Scegli una prova</legend><div class="aiLabActions"><button type="button" class="secondary" data-ai-case="regular" aria-pressed="true" data-i18n="ai_case_regular">Tre mesi completi</button><button type="button" class="secondary" data-ai-case="incomplete" aria-pressed="false" data-i18n="ai_case_incomplete">Dati incompleti e rimborsi</button></div></fieldset>
+      <h4 data-i18n="ai_local_totals">Totali calcolati da Koin</h4>
+      <div class="aiLabTableWrap" role="region" tabindex="0" data-i18n-aria="ai_table_aria"><table class="aiLabTable"><caption data-i18n="ai_table_caption">Importi in euro · esempi fittizi</caption><thead><tr><th scope="col" data-i18n="ai_period">Periodo</th><th scope="col" data-i18n="ai_income">Entrate*</th><th scope="col" data-i18n="ai_refunds">Rimborsi</th><th scope="col" data-i18n="ai_expenses">Uscite lorde</th><th scope="col" data-i18n="ai_net">Differenza</th></tr></thead><tbody id="aiLabTotals"></tbody></table></div>
+      <p class="kicker" data-i18n="ai_table_scroll">Scorri la tabella per vedere tutti gli importi →</p>
+      <p class="kicker" data-i18n="ai_totals_help">*Entrate diverse dai rimborsi. Differenza = entrate + rimborsi − uscite: non è il saldo del conto. Nei periodi incompleti sono solo valori noti.</p>
+      <div id="aiLabIssuesBox" class="aiLabIssuesBox" hidden><h4 data-i18n="ai_issues">Dati da controllare</h4><ul id="aiLabIssues"></ul></div>
+      <h4 data-i18n="ai_step_one">1. Prepara la richiesta</h4><p class="kicker" data-i18n="ai_prompt_help">La richiesta contiene i totali e i problemi di questi esempi, senza singoli movimenti. Chiede una spiegazione di massimo 180 parole.</p>
+      <details id="aiLabPromptDetails"><summary data-i18n="ai_preview">Vedi la richiesta completa</summary><label class="f" for="aiLabPrompt" data-i18n="ai_prompt_label">Richiesta da copiare</label><textarea id="aiLabPrompt" readonly rows="8" spellcheck="false"></textarea></details>
+      <div class="aiLabActions"><button id="aiLabCopy" class="primary" type="button" data-i18n="ai_copy">Copia richiesta</button><button id="aiLabOpenStudio" class="secondary" type="button" data-i18n="ai_open">Apri AI Studio</button></div>
+      <p class="kicker" data-i18n="ai_studio_help">2. In AI Studio apri una nuova Chat, scegli un modello gratuito disponibile e incolla la richiesta. Se viene chiesto un pagamento, fermati.</p>
+      <div id="aiLabStatus" class="status" role="status" aria-live="polite"></div>
+      <h4 data-i18n="ai_step_three">3. Riporta la risposta</h4><p class="kicker" data-i18n="ai_response_help">Copia la risposta completa di AI Studio, nel formato richiesto, e incollala qui. Koin mantiene i totali separati dal commento AI.</p>
+      <label class="f" for="aiLabResponseInput" data-i18n="ai_response_input">Risposta di AI Studio</label><textarea id="aiLabResponseInput" rows="5" maxlength="12000" data-i18n-placeholder="ai_response_placeholder" spellcheck="false"></textarea>
+      <div class="aiLabActions"><button id="aiLabShowResponse" class="primary" type="button" data-i18n="ai_show">Mostra risposta breve</button><button id="aiLabClearResponse" class="secondary" type="button" data-i18n="ai_clear">Svuota risposta</button></div>
+      <div id="aiLabResponseStatus" class="status" role="status" aria-live="polite"></div><div id="aiLabResponse" class="aiLabResponse" hidden></div>
+    </div>
+  </div>
+
   <div class="statsOverview">
     <div class="statsMetric">
       <span data-i18n="income">Entrate</span>
@@ -2423,8 +2446,8 @@ html .compactBrandMark img{object-fit:contain!important;clip-path:none!important
 <div id="appInfoModal" class="modal"><div class="sheet">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><b data-i18n="app_info_title">Info Koin</b><div class="kicker" data-i18n="app_info_help">Dettagli della versione installata</div></div><button id="closeAppInfo" class="secondary" type="button" data-i18n="close">Chiudi</button></div>
 <div class="card" style="margin-top:14px">
-  <div class="settingsActionRow"><div class="settingsActionText"><div class="settingsActionTitle" data-i18n="version_label">Versione</div><div id="appVersionText" class="settingsActionDesc">1.1.5</div></div></div>
-  <div class="settingsActionRow"><div class="settingsActionText"><div class="settingsActionTitle" data-i18n="build_number">Numero build</div><div id="appBuildCodeText" class="settingsActionDesc">9</div></div></div>
+  <div class="settingsActionRow"><div class="settingsActionText"><div class="settingsActionTitle" data-i18n="version_label">Versione</div><div id="appVersionText" class="settingsActionDesc">1.1.6</div></div></div>
+  <div class="settingsActionRow"><div class="settingsActionText"><div class="settingsActionTitle" data-i18n="build_number">Numero build</div><div id="appBuildCodeText" class="settingsActionDesc">10</div></div></div>
   <div class="settingsActionRow"><div class="settingsActionText"><div class="settingsActionTitle" data-i18n="build_revision">Build GitHub</div><div id="appRevisionText" class="settingsActionDesc">—</div></div></div>
 </div>
 </div></div>
@@ -3496,6 +3519,7 @@ window.nekoHandleAndroidBack=function(){
  if(KoinPicker.close())return "handled";
  const visibleModals=[...document.querySelectorAll(".modal")].filter(m=>getComputedStyle(m).display!=="none");
  if(visibleModals.length){const closing=visibleModals[visibleModals.length-1];closing.style.display="none";if(closing.id==="manualModal")NekoManual.close();if(closing.id==="editModal")document.body.classList.remove("edit-modal-open");return "handled"}
+ if(window.KoinAILab&&KoinAILab.close())return "handled";
  if(homeEditMode){exitHomeEdit();return "handled"}
  if(currentStatsCategory){closeStatsCategoryDetail();return "handled"}
  const activeSettings=document.querySelector("#settings .settingsPage.active");
@@ -3548,7 +3572,7 @@ const appInfoModal=document.getElementById("appInfoModal");
 const openAppInfoBtn=document.getElementById("openAppInfo");
 const closeAppInfoBtn=document.getElementById("closeAppInfo");
 function showAppInfo(){
- let version="1.1.5",buildCode="9",revision="local";
+ let version="1.1.6",buildCode="10",revision="local";
  try{
    if(window.NekoApp){
      version=String(window.NekoApp.getVersionName());
@@ -3892,6 +3916,9 @@ if(homeBudgetManage)homeBudgetManage.onclick=()=>{
 
 document.querySelectorAll(".goMoves").forEach(x=>x.onclick=()=>go("moves"));document.querySelectorAll("[data-home-go]").forEach(x=>x.onclick=()=>go(x.dataset.homeGo));syncCalendarMonth(false);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncCalendarMonth(true)});window.addEventListener("focus",()=>syncCalendarMonth(true));setInterval(()=>syncCalendarMonth(true),60000);if(window.NekoI18n)NekoI18n.apply();renderLanguageOptions();applyTheme(darkMode,false);refreshAttachmentCounts();render();applyHomePrefs();if(window.NekoI18n)NekoI18n.apply();
 </script>
+<script src="koin-ai-demo.js"></script>
+<script src="koin-ai-analysis.js"></script>
+<script src="koin-ai-lab.js"></script>
 </body></html>
 <style>
 #statsCategoriesCard .statsMoveControls{display:none!important}

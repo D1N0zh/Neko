@@ -9,6 +9,7 @@ on:
       - fix-manual-entry-and-import-review
       - build/koin-csv-preview
       - harden/koin-data-safety
+      - harden/koin-ai-prototype
 
 jobs:
   build:
