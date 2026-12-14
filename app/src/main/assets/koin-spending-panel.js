@@ -44,7 +44,8 @@
     );
     const month = monthLabelText(selectedMonth);
     const previous = monthLabelText(previousMonth);
-    add(panel, "p", cutoff ? t("spend_through_day", { day: cutoff }) : t("spend_recorded_only"), "kicker");
+    const overview = add(panel, "div", "", "spendGroup");
+    add(overview, "p", cutoff ? t("spend_through_day", { day: cutoff }) : t("spend_recorded_only"), "kicker");
 
     let summary;
     if (!report.currentRecorded) summary = t("spend_empty", { month });
@@ -56,17 +57,18 @@
         month, previous, total: money(report.currentTotal), amount: money(Math.abs(report.delta))
       });
     }
-    add(panel, "p", summary, "spendSummary");
+    add(overview, "p", summary, "spendSummary");
 
     if (report.drivers.length) {
-      add(panel, "h4", t(report.delta < 0 ? "spend_drivers_down" : "spend_drivers_up"));
-      const list = add(panel, "ul", "", "spendDrivers");
+      const drivers = add(panel, "div", "", "spendGroup");
+      add(drivers, "h4", t(report.delta < 0 ? "spend_drivers_down" : "spend_drivers_up"));
+      const list = add(drivers, "ul", "", "spendDrivers");
       for (const item of report.drivers) {
         const row = add(list, "li", "");
         add(row, "span", categoryLabel(item.category));
         add(row, "strong", signed(item.change), item.change > 0 ? "out" : "in");
       }
-      if (report.counterweight) add(panel, "p", t("spend_offset", {
+      if (report.counterweight) add(drivers, "p", t("spend_offset", {
         category: categoryLabel(report.counterweight.category), amount: money(-report.counterweight.change)
       }), "kicker");
     }
@@ -74,15 +76,16 @@
     if (report.impact) {
       const item = report.impact;
       const title = shortDesc(item.movement) || categoryLabel(item.category);
-      add(panel, "h4", t("spend_impact_title"));
-      add(panel, "p", t(item.split ? "spend_split_impact" : "spend_impact", {
+      const impact = add(panel, "div", "", "spendGroup");
+      add(impact, "h4", t("spend_impact_title"));
+      add(impact, "p", t(item.split ? "spend_split_impact" : "spend_impact", {
         title, category: categoryLabel(item.category),
         date: displayDate(item.movement.date), amount: money(item.cents), share: percent(item.share)
       }));
       const key = item.remainingDelta > 0 ? "spend_without_up"
         : item.remainingDelta < 0 ? "spend_without_down" : "spend_without_flat";
-      add(panel, "p", t(key, { previous, amount: money(Math.abs(item.remainingDelta)) }));
-      const detail = add(panel, "button", t("spend_view_movement"), "secondary");
+      add(impact, "p", t(key, { previous, amount: money(Math.abs(item.remainingDelta)) }));
+      const detail = add(impact, "button", t("spend_view_movement"), "secondary");
       detail.type = "button";
       detail.onclick = () => edit(item.movement.id);
     }

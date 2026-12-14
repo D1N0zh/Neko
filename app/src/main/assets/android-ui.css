@@ -541,19 +541,22 @@ html body.keyboard-visible #undoToast{bottom:16px!important}
 #koinDataError button{margin:8px 8px 0 0}
 
 /* Monthly spending analysis */
-.spendingAnalysisCard{margin-top:14px}
-.spendAnalysisHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.spendAnalysisHead button{flex:none;min-height:44px}
+#stats .statsSection.spendingAnalysisCard{margin:0 0 16px!important}
+.spendAnalysisHead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 16px}
+.spendAnalysisHead button{min-height:44px;max-width:100%;margin:0;white-space:normal}
 html #spendingAnalysisPanel[hidden]{display:none!important}
-#spendingAnalysisPanel{margin-top:14px;min-width:0;overflow-wrap:anywhere}
-#spendingAnalysisPanel h4{font-size:14px;margin:17px 0 7px}
-#spendingAnalysisPanel p{font-size:13px;line-height:1.55;margin:6px 0 12px}
+#spendingAnalysisPanel{display:grid;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.spendGroup,.spendPriority{display:grid;gap:8px;min-width:0}
+#spendingAnalysisPanel h4{font-size:14px;margin:0}
+#spendingAnalysisPanel p{font-size:13px;line-height:1.55;margin:0}
 #spendingAnalysisPanel .kicker{font-size:11.5px}
 .spendSummary{font-weight:750}
-.spendDrivers{padding:0;margin:0 0 10px;list-style:none}
+.spendDrivers{padding:0;margin:0;list-style:none}
 .spendDrivers li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
 .spendDrivers strong{white-space:nowrap;flex-shrink:0}
-.spendPriority{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0}
-#spendingAnalysisPanel .spendPriority h4{margin-top:0}
-#spendingAnalysisPanel button{min-height:44px;white-space:normal}
-@media (max-width:380px){.spendAnalysisHead button{max-width:47%;white-space:normal}}
+.spendPriority{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:12px}
+#spendingAnalysisPanel button{justify-self:start;min-height:44px;max-width:100%;margin:4px 0 0;white-space:normal}
+@media (max-width:380px){
+  .spendAnalysisHead{grid-template-columns:minmax(0,1fr)}
+  .spendAnalysisHead button{justify-self:stretch}
+}
