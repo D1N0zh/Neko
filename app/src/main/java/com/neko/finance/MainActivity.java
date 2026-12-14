@@ -45,6 +45,7 @@ public class MainActivity extends Activity {
     private static final long MAX_ATTACHMENT_BYTES = 20L * 1024L * 1024L;
 
     private WebView webView;
+    private LocalExpenseAnalysis localAnalysis;
     private OnBackInvokedCallback backCallback;
     private boolean backDispatchPending;
     private volatile boolean keyboardVisible;
@@ -66,6 +67,7 @@ public class MainActivity extends Activity {
 
         boolean initialDarkMode = getPreferences(MODE_PRIVATE).getBoolean("darkMode", false);
         applySurfaceTheme(initialDarkMode);
+        localAnalysis = new LocalExpenseAnalysis(getApplicationContext());
         webView = new WebView(this);
         applySurfaceTheme(initialDarkMode);
         webView.setLayoutParams(new ViewGroup.LayoutParams(
@@ -121,6 +123,7 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(true);
+        settings.setBlockNetworkLoads(true);
         settings.setAllowContentAccess(true);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
@@ -199,6 +202,14 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void notifyLocalAnalysis(String state, String detail) {
+        runOnUiThread(() -> {
+            if (webView == null || isDestroyed()) return;
+            String event = JSONObject.quote(state) + "," + JSONObject.quote(detail);
+            webView.evaluateJavascript("if(window.onKoinLocalAnalysis)window.onKoinLocalAnalysis(" + event + ")", null);
+        });
+    }
+
     private class AppInfoBridge {
         @JavascriptInterface
         public String getVersionName() { return BuildConfig.VERSION_NAME; }
@@ -222,14 +233,20 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void openAiStudio() {
-            runOnUiThread(() -> {
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/")));
-                } catch (Exception ignored) {
-                    webView.evaluateJavascript("window.onKoinAiStudioOpenFailed&&window.onKoinAiStudioOpenFailed()", null);
-                }
-            });
+        public String localAnalysisStatus() {
+            if (!localAnalysis.supported()) return "unsupported";
+            if (localAnalysis.isBusy()) return "busy";
+            return localAnalysis.hasModel() ? "modelReady" : "missing";
+        }
+
+        @JavascriptInterface
+        public void downloadLocalAnalysisModel() {
+            localAnalysis.download(MainActivity.this::notifyLocalAnalysis);
+        }
+
+        @JavascriptInterface
+        public void analyzeExpensesLocally(String prompt) {
+            localAnalysis.analyze(prompt, MainActivity.this::notifyLocalAnalysis);
         }
 
         @JavascriptInterface
@@ -544,6 +561,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (localAnalysis != null) localAnalysis.close();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backCallback != null) {
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
             backCallback = null;

@@ -30,8 +30,8 @@ Gli allegati restano sul dispositivo e non sono inclusi nel backup JSON.
 Vedi [DEVELOPMENT.md](DEVELOPMENT.md) per moduli, test automatici e verifiche su dispositivo.
 
 ## Prototipo AI
-Nelle Statistiche è disponibile un laboratorio con due casi fittizi, calcoli locali
-e passaggio manuale a Google AI Studio. Vedi [AI_PROTOTYPE.md](AI_PROTOTYPE.md).
+Nelle Statistiche puoi provare l’analisi AI locale con due esempi fittizi.
+Vedi [come avviare la prova](AI_PROTOTYPE.md).
 
 
 ## GitHub Actions

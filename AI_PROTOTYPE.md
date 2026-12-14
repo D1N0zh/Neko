@@ -1,75 +1,9 @@
-# Prototipo AI gratuito — Koin 1.1.7, build 11
+# Analisi AI locale in Koin
 
-## Flusso disponibile
+Apri Statistiche → Analisi AI · Prova e scegli un esempio fittizio. Koin calcola i totali, distingue i rimborsi dalle entrate e segnala dati mancanti o divisioni incoerenti. Il primo utilizzo richiede il download di Qwen3 0.6B INT4 (347 MB). Premi Analizza spese per generare il commento nella stessa schermata, anche offline dopo il download.
 
-Statistiche → Analisi AI · Prova → Prova.
+Il modello Qwen è distribuito con licenza Apache 2.0 dalla comunità LiteRT. Koin scarica la revisione fissata, confronta dimensione e SHA-256 prima di attivarla e conserva il modello nella memoria privata dell’app esclusa dal backup. Il runtime LiteRT-LM 0.18.1 usa la CPU. Le analisi lavorano su due esempi fittizi. Koin ricava i fatti già verificati e il modello li riformula. La tabella di Koin resta il riferimento per gli importi. Il commento AI può avere imprecisioni di linguaggio.
 
-1. Scegli Tre mesi completi oppure Dati incompleti e rimborsi.
-2. Koin calcola la tabella e mostra eventuali problemi dei dati.
-3. Usa Copia richiesta e Apri AI Studio. L'app Android apre il browser esterno;
-   non apre il servizio nella WebView che contiene l'archivio personale.
-4. In una nuova Chat scegli un modello gratuito disponibile nel tuo account e incolla
-   la richiesta, poi premi Esegui.
-5. Copia il messaggio di Gemini e incollalo nel campo Risposta di AI Studio.
-   Premi Mostra risposta breve.
+[Modello Qwen](https://huggingface.co/litert-community/Qwen3-0.6B-int4) · [LiteRT-LM](https://developers.google.com/edge/litert-lm/android)
 
-Questo è un laboratorio con dati fittizi: non effettua chiamate AI automatiche,
-non contiene chiavi e non attiva fatturazione. Non mostra una risposta locale
-precompilata fingendo che provenga dall'AI. La risposta incollata è identificata
-come testo AI da verificare. Non viene salvata nell'archivio personale.
-
-## Dati e calcoli
-
-- 63 movimenti nel primo esempio, 29 nel secondo: i due casi già verificati nelle prove precedenti.
-- Importi elaborati in centesimi interi in `koin-ai-analysis.js`.
-- Periodi senza dati distinti da periodi completi con zero entrate e periodi parziali.
-- Rimborsi di cassa separati dalle altre entrate nel mese di incasso.
-- Trasferimenti e righe escluse non entrano nei totali.
-- Le divisioni valide non duplicano la spesa; quelle errate conservano il movimento
-  valido in Da classificare. Importi mancanti e date impossibili non vengono inventati.
-- Le regole sono quelle di questo laboratorio: non modificano le statistiche
-  personali o introducono un collegamento rimborsi nell'archivio dell'app.
-
-`koin-ai-demo.js` contiene soltanto esempi fittizi. `koin-ai-lab.js` usa questi esempi,
-non legge `moves`, note, descrizioni, allegati o localStorage. La richiesta è costruita
-da una lista esplicita di aggregati; non comprende ID delle operazioni o riferimenti
-del rimborso. Una prova automatica inserisce dati personali sintetici nell'archivio
-e verifica che non compaiano nella richiesta e non vengano modificati.
-
-## Risposte brevi
-
-La richiesta chiede una frase iniziale, fino a tre osservazioni, un'azione e
-una domanda facoltativa. Koin accetta il messaggio in testo semplice fino a 180
-parole. Se viene incollata la richiesta, indica come eseguirla in AI Studio.
-Le risposte nel formato JSON della build precedente restano compatibili. Per
-queste viene verificato anche il caso selezionato. Il testo viene visualizzato
-come commento da verificare.
-
-Le cifre autorevoli restano nella tabella calcolata da Koin. Cambiare caso cancella
-la risposta del caso precedente; cambiare il testo incollato nasconde la vecchia
-risposta fino a una nuova conferma. Non sono presenti chat libera, salvataggi nel
-backup, processi in background o invii dei movimenti reali.
-
-## Verifiche
-
-```sh
-node --test tests/*.test.cjs
-node tests/browser-smoke.cjs
-node tests/ai-browser-smoke.cjs
-```
-
-I test browser richiedono Playwright come indicato in DEVELOPMENT.md.
-Il workflow GitHub esegue entrambe le suite browser; il workflow Android compila
-APK/AAB firmati ed esegue lint prima della consegna. L'apertura del browser e la
-copia negli appunti vanno confermate sul telefono.
-
-## Costo e limite della prova
-
-Il passaggio attraverso AI Studio è manuale e dipende dai modelli e dalle quote
-gratuite disponibili nell'account dello sviluppatore. Non equivale a un'integrazione
-API gratuita da distribuire al pubblico. I termini Gemini richiedono Paid Services
-per i client API offerti agli utenti SEE, Svizzera e Regno Unito:
-https://ai.google.dev/gemini-api/terms
-
-Per un'integrazione automatica serviranno una scelta separata del servizio,
-protezione delle credenziali, limiti e verifica del trattamento dei dati.
+I test Node verificano totali e testo dato al modello. I test Chromium simulano i passaggi tra app e runtime. La prova sul telefono verifica download, tempo di risposta e qualità del commento generato.

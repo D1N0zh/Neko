@@ -540,7 +540,7 @@ html body.keyboard-visible #undoToast{bottom:16px!important}
 #koinDataError p{line-height:1.5}
 #koinDataError button{margin:8px 8px 0 0}
 
-/* AI trial: synthetic cases and local totals, with a manual AI Studio round trip. */
+/* AI trial with synthetic examples and on-device commentary. */
 .aiLabCard{margin-top:14px}
 .aiLabLaunch{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .aiLabLaunch button{flex:none}
@@ -566,7 +566,4 @@ html #aiLabPanel[hidden],html #aiLabResponse[hidden],html #aiLabIssuesBox[hidden
 .aiLabResponse li+li{margin-top:6px}
 #aiLabPanel .aiLabResponse p{font-size:13px;white-space:pre-wrap}
 #aiLabPanel .aiLabResponse h4:not(:first-child){margin-top:14px}
-#aiLabPanel textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:110px;font-size:13px;line-height:1.5}
-#aiLabPrompt{font-family:monospace;font-size:12px}
-#aiLabPromptDetails summary{font-size:13px;cursor:pointer;padding:10px 0}
 #aiLabPanel .status{font-size:12px}
