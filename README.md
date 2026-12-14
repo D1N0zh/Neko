@@ -29,10 +29,8 @@ Gli allegati restano sul dispositivo e non sono inclusi nel backup JSON.
 ## Sviluppo e controlli
 Vedi [DEVELOPMENT.md](DEVELOPMENT.md) per moduli, test automatici e verifiche su dispositivo.
 
-## Prototipo AI
-Nelle Statistiche puoi provare l’analisi AI locale con due esempi fittizi.
-Vedi [come avviare la prova](AI_PROTOTYPE.md).
-
+## Analisi delle spese
+Nelle Statistiche, Analizza spese confronta i movimenti registrati e indica cosa approfondire. Funziona offline.
 
 ## GitHub Actions
 Il workflow `Build Koin APK and AAB` genera `Koin.apk` su GitHub. Vedi la [guida alla build](GITHUB_BUILD_GUIDE.md).

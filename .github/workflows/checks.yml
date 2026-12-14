@@ -25,7 +25,7 @@ jobs:
       - run: node tests/browser-smoke.cjs
         env:
           KOIN_SCREENSHOTS: browser-results
-      - run: node tests/ai-browser-smoke.cjs
+      - run: node tests/spending-browser-smoke.cjs
         env:
           KOIN_SCREENSHOTS: browser-results
       - uses: actions/upload-artifact@v4
