@@ -14,10 +14,17 @@
   function renderResponse(){
     const root=$("aiLabResponse");root.replaceChildren();root.hidden=!response;
     if(!response)return;
-    root.append(node("h4",t("ai_response_title")),node("p",response.summary));
-    const list=node("ul");for(const item of response.observations)list.append(node("li",item));root.append(list);
-    root.append(node("h4",t("ai_action")),node("p",response.action));
-    if(response.question)root.append(node("h4",t("ai_question")),node("p",response.question));
+    root.append(node("h4",t("ai_response_title")));
+    if(response.text){
+      root.append(node("p",response.text));
+      return;
+    }
+    const {summary,observations,action,question}=response.structured;
+    root.append(node("p",summary));
+    const list=node("ul");
+    for(const item of observations)list.append(node("li",item));
+    root.append(list,node("h4",t("ai_action")),node("p",action));
+    if(question)root.append(node("h4",t("ai_question")),node("p",question));
   }
   function syncButton(){const button=$("openAiLab");button.dataset.i18n=panel.hidden?"ai_try":"ai_close";button.textContent=t(button.dataset.i18n);button.setAttribute("aria-expanded",String(!panel.hidden))}
   function render(){
@@ -65,12 +72,17 @@
   };
   window.onKoinAiStudioOpenFailed=()=>NekoI18n.setText($("aiLabStatus"),"ai_open_failed");
   $("aiLabShowResponse").onclick=()=>{
+    const status=$("aiLabResponseStatus");
     try{
-      response=KoinAIAnalysis.parseResponse($("aiLabResponseInput").value,selected);renderResponse();
-      NekoI18n.setText($("aiLabResponseStatus"),"ai_response_shown");$("aiLabResponseStatus").className="status ok";
+      response=KoinAIAnalysis.parsePastedResponse($("aiLabResponseInput").value,selected,$("aiLabPrompt").value);
+      renderResponse();
+      NekoI18n.setText(status,"ai_response_shown");
+      status.className="status ok";
     }catch(error){
       response=null;renderResponse();
-      NekoI18n.setText($("aiLabResponseStatus"),["ai_response_case","ai_response_long"].includes(error.message)?error.message:"ai_response_invalid");$("aiLabResponseStatus").className="status err";
+      const expectedErrors=["ai_response_empty","ai_response_request","ai_response_case","ai_response_long"];
+      NekoI18n.setText(status,expectedErrors.includes(error.message)?error.message:"ai_response_invalid");
+      status.className="status err";
     }
   };
   $("aiLabClearResponse").onclick=clearResponse;

@@ -1,4 +1,4 @@
-# Prototipo AI gratuito — Koin 1.1.6, build 10
+# Prototipo AI gratuito — Koin 1.1.7, build 11
 
 ## Flusso disponibile
 
@@ -9,9 +9,9 @@ Statistiche → Analisi AI · Prova → Prova.
 3. Usa Copia richiesta e Apri AI Studio. L'app Android apre il browser esterno;
    non apre il servizio nella WebView che contiene l'archivio personale.
 4. In una nuova Chat scegli un modello gratuito disponibile nel tuo account e incolla
-   la richiesta. Fermati se viene richiesto un pagamento.
-5. Copia la risposta JSON completa prodotta con questa richiesta e incollala nel
-   campo Risposta di AI Studio. Premi Mostra risposta breve.
+   la richiesta, poi premi Esegui.
+5. Copia il messaggio di Gemini e incollalo nel campo Risposta di AI Studio.
+   Premi Mostra risposta breve.
 
 Questo è un laboratorio con dati fittizi: non effettua chiamate AI automatiche,
 non contiene chiavi e non attiva fatturazione. Non mostra una risposta locale
@@ -38,12 +38,12 @@ e verifica che non compaiano nella richiesta e non vengano modificati.
 
 ## Risposte brevi
 
-La richiesta chiede JSON con caseId, summary, observations, action e question.
-Sono ammesse al massimo tre osservazioni e 180 parole complessive nel contenuto.
-Koin accetta anche il blocco JSON tra delimitatori Markdown, rifiuta JSON errato,
-campi aggiuntivi, risposte troppo lunghe o relative all'altro caso. I testi vengono
-visualizzati con textContent e non eseguiti come HTML. La validazione controlla
-formato e lunghezza, non certifica la correttezza semantica del testo AI.
+La richiesta chiede una frase iniziale, fino a tre osservazioni, un'azione e
+una domanda facoltativa. Koin accetta il messaggio in testo semplice fino a 180
+parole. Se viene incollata la richiesta, indica come eseguirla in AI Studio.
+Le risposte nel formato JSON della build precedente restano compatibili. Per
+queste viene verificato anche il caso selezionato. Il testo viene visualizzato
+come commento da verificare.
 
 Le cifre autorevoli restano nella tabella calcolata da Koin. Cambiare caso cancella
 la risposta del caso precedente; cambiare il testo incollato nasconde la vecchia

@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{
       await page.evaluate(()=>{document.execCommand=command=>{window.copiedTrial=document.activeElement.value;return command==="copy"}});
       await page.locator("#aiLabCopy").click();const copied=await page.evaluate(()=>window.copiedTrial);
       assert.equal(copied,await page.locator("#aiLabPrompt").inputValue());assert.doesNotMatch(copied,/PRIVATE_|refundOf|transactionId/);
-      assert.match(copied,language==="it"?/Rispondi in italiano/:/Return English text/);
+      assert.match(copied,language==="it"?/Rispondi in italiano e in testo semplice/:/Reply in English in plain text/);
       await page.locator("#aiLabOpenStudio").click();assert.equal(await page.evaluate(()=>window.studioOpened),1);assert.deepEqual(external,[]);
       await page.locator('[data-ai-case="incomplete"]').click();
       assert.equal(await page.locator("#aiLabTotals tr").count(),4);assert.equal(await page.locator("#aiLabIssues li").count(),5);
@@ -44,13 +44,20 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
       if(process.env.KOIN_SCREENSHOTS){fs.mkdirSync(process.env.KOIN_SCREENSHOTS,{recursive:true});await page.locator("#aiLabCard").screenshot({path:path.join(process.env.KOIN_SCREENSHOTS,`ai-${language}-${theme}-${width}.png`)})}
       const sample={caseId:"incomplete",summary:"Example AI text for this automated test.",observations:["The available figures are incomplete."],action:"Check the missing amount.",question:"What is the missing amount?"};
+      await page.locator("#aiLabResponseInput").fill(copied);
+      await page.locator("#aiLabShowResponse").click();
+      assert.match(await page.locator("#aiLabResponseStatus").innerText(),language==="it"?/Hai incollato la richiesta/:/You pasted the request/);
+      assert.equal(await page.locator("#aiLabResponse").isVisible(),false);
+      await page.locator("#aiLabResponseInput").fill("Novembre è parziale.\nControlla l’importo mancante.");
+      await page.locator("#aiLabShowResponse").click();
+      assert.match(await page.locator("#aiLabResponse").innerText(),/Novembre è parziale/);
       await page.locator("#aiLabResponseInput").fill('```json\n'+JSON.stringify(sample)+'\n```');await page.locator("#aiLabShowResponse").click();
       assert.equal(await page.locator("#aiLabResponse").isVisible(),true);assert.match(await page.locator("#aiLabResponse").innerText(),/Example AI text/);
       assert.equal(await page.locator("#statsOverview, .statsOverview").innerText(),baseTotals);
       const attack={...sample,summary:'<img src=x onerror="window.aiXss=true">'};
       await page.locator("#aiLabResponseInput").fill(JSON.stringify(attack));await page.locator("#aiLabShowResponse").click();
       assert.equal(await page.locator("#aiLabResponse img").count(),0);assert.equal(await page.evaluate(()=>window.aiXss),undefined);
-      for(const invalid of [{...sample,caseId:"regular"},{...sample,summary:"word ".repeat(181)},"not JSON"]){
+      for(const invalid of [{...sample,caseId:"regular"},{...sample,summary:"word ".repeat(181)},"{incomplete",""]){
         await page.locator("#aiLabResponseInput").fill(typeof invalid==="string"?invalid:JSON.stringify(invalid));await page.locator("#aiLabShowResponse").click();
         assert.equal(await page.locator("#aiLabResponse").isVisible(),false);assert.equal(await page.locator("#aiLabResponseStatus").getAttribute("class"),"status err");
       }
@@ -59,7 +66,7 @@ const server=http.createServer((req,res)=>{
       await page.evaluate(()=>document.execCommand=()=>false);await page.locator("#aiLabCopy").click();assert.equal(await page.locator("#aiLabPromptDetails").getAttribute("open"),"");
       await page.evaluate(()=>nekoHandleAndroidBack());assert.equal(await page.locator("#aiLabPanel").isVisible(),false);assert.equal(await page.locator("#stats").getAttribute("class"),"screen active");
       const after=await page.evaluate(()=>({storage:{...localStorage},moves:JSON.stringify(moves)}));assert.deepEqual(after,before);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-      scenarios+=12;await context.close();
+      scenarios+=14;await context.close();
     }
     console.log(`PASS: ${scenarios} AI trial browser scenarios, no external AI requests or changes to personal data.`);
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}

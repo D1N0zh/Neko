@@ -3,7 +3,7 @@ const test=require("node:test");
 require("../app/src/main/assets/analysis-export.js");
 require("../app/src/main/assets/koin-ai-demo.js");
 require("../app/src/main/assets/koin-ai-analysis.js");
-const {analyze,prompt,parseResponse}=KoinAIAnalysis;
+const {analyze,prompt,parseResponse,parsePastedResponse}=KoinAIAnalysis;
 const response=(caseId="regular")=>({caseId,summary:"I dati sono fittizi.",observations:["Tre mesi registrati."],action:"Controlla i dati.",question:""});
 test("first trial reproduces all three independently verified monthly totals",()=>{
   const before=JSON.stringify(KoinAIDemo[0]),r=analyze(KoinAIDemo[0]);
@@ -58,4 +58,23 @@ test("rejects malformed, oversized and overlong answers",()=>{
 });
 test("rejects an answer copied for a different demo case",()=>{
   assert.throws(()=>parseResponse(JSON.stringify(response("incomplete")),"regular"),/ai_response_case/);
+});
+test("accepts a short Gemini message copied as plain text",()=>{
+  const text="Novembre è ancora incompleto.\n\nCompleta gli importi mancanti.";
+  assert.deepEqual(parsePastedResponse(text,"incomplete"),{text});
+  assert.throws(()=>parsePastedResponse("parola ".repeat(181),"incomplete"),/ai_response_long/);
+  assert.throws(()=>parsePastedResponse("   ","incomplete"),/ai_response_empty/);
+});
+test("identifies copied requests even after switching cases or languages",()=>{
+  for(const language of ["it","en"]){
+    const request=prompt(analyze(KoinAIDemo[0]),language);
+    for(const text of [request,request.slice(request.indexOf("\n")+1),request.split("\n\n")[1]]){
+      assert.throws(()=>parsePastedResponse(text,"incomplete"),/ai_response_request/);
+    }
+  }
+});
+test("accepts old structured answers wrapped in a Gemini message",()=>{
+  const raw="Ecco la risposta.\n\n```json\n"+JSON.stringify(response())+"\n```";
+  assert.deepEqual(parsePastedResponse(raw,"regular"),{structured:parseResponse(JSON.stringify(response()),"regular")});
+  assert.throws(()=>parsePastedResponse(raw,"incomplete"),/ai_response_case/);
 });
